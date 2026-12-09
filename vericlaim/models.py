@@ -141,6 +141,36 @@ class ClaimInput(BaseModel):
         )
 
 
+# --- Intake checks and run context ---------------------------------------------------
+
+
+class AttachmentCheck(BaseModel):
+    path: str
+    type: AttachmentType
+    status: Literal["ok", "missing", "unsupported", "unreadable", "outside_data_root"]
+    state: ErrorState | None = None
+    detail: str = ""
+
+    @property
+    def usable(self) -> bool:
+        return self.status == "ok"
+
+
+class RunContext(BaseModel):
+    """What every agent receives besides the claim: where data lives and which files are usable."""
+
+    data_root: Path
+    checks: dict[str, AttachmentCheck] = Field(default_factory=dict)
+    issues: list[str] = Field(default_factory=list)
+
+    def usable_attachments(self, claim: ClaimInput, kind: AttachmentType | None = None) -> list[Attachment]:
+        return [
+            a
+            for a in claim.attachments
+            if (kind is None or a.type == kind) and (c := self.checks.get(a.path)) is not None and c.usable
+        ]
+
+
 # --- Evidence ------------------------------------------------------------------------
 
 
