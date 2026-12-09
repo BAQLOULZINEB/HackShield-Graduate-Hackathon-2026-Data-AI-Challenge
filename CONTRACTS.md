@@ -7,6 +7,8 @@ Python 3.11. Package `vericlaim/`. Pydantic v2. All agents are pure functions of
 vericlaim/
   models.py          Z  ClaimInput, Attachment, Evidence, EvidenceStore, AgentResult, Decision, RunTrace
   intake.py          Z  load_claim(path_or_obj) -> ClaimInput  (formats A and B, policy lookup)  raises IntakeError(state)
+                        load_claims(path) -> list[ClaimInput] ; load_claims_safe(path) -> list[(claim_id, ClaimInput | IntakeError)] ; check_attachments(claim, data_root) -> list[AttachmentCheck]
+                        build_context(claim, data_root=None) -> RunContext   # the `ctx` every agent receives
   agents/form.py     Z  run(claim, ctx) -> AgentResult        ev-form-*
   agents/contract.py Z  run(claim, ctx) -> AgentResult        ev-contract-* ; load_clauses() -> dict[str, Clause]
   agents/document.py M  run(claim, ctx) -> AgentResult        ev-pdf-*   (.txt and .pdf)
@@ -31,6 +33,8 @@ tests/               both: each owner tests their own module; tests/test_cases.p
 
 ## Shared types (summary; source of truth = `vericlaim/models.py`)
 - `Evidence`: `evidence_id` (`^ev-[a-z0-9-]+$`), `source_type` (`form|image|pdf|audio|contract`), `claim` (str), `confidence` (0–1), `source_ref` (`<file>#<pointer>`), `attributes` (dict).
+- `RunContext` (added in Z2, additive): `data_root`, `checks: dict[path, AttachmentCheck]`, `issues`; `ctx.usable_attachments(claim, "pdf"|"image")` returns only files that passed intake. Agents must use it instead of opening paths themselves.
+- `AttachmentCheck`: `path`, `type`, `status` (`ok|missing|unsupported|unreadable|outside_data_root`), `state` (`invalid_input|low_quality|None`), `detail`.
 - `AgentResult`: `agent` (str), `status` (`ok|low_quality|extraction_failed`), `evidences: list[Evidence]`, `errors: list[str]`, `latency_ms`.
 - `EvidenceStore`: mirrors `contracts/evidence-store.schema.json` (+ `pipeline_status`, `error_states`).
 - `Decision`: `claim_id`, `decision` (`covered|not_covered|undetermined`), `route` (`automatic|human_review|fraud_review`), `fraud_score`, `fraud_risk` (`low|high|unknown`), `fraud_signals`, `eligible_amount_eur`, `citations` (`ev-*` and `C-0X`), `confidence`, `needs_human_review`, `explanation`, `error_states`.
