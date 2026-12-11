@@ -2,6 +2,8 @@
 
 - Online demo, no installation needed: https://vericlaim-demo-zb.azurewebsites.net/
 
+<a href="https://vericlaim-demo-zb.azurewebsites.net/"><img src="docs/img/demo-home.jpg" alt="VeriClaim demo sign-in screen" width="320"></a>
+
 - **Team:** Impact Makers
 - **Branch:** `team-impact-makers` on [BAQLOULZINEB/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge](https://github.com/BAQLOULZINEB/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge)
 - **Organizers' original README:** on the [`main` branch](https://github.com/BendaoudHamza/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/blob/main/README.md)
