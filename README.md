@@ -1,3 +1,11 @@
+**Deliverables:**
+
+- Online demo, no installation needed: https://vericlaim-demo-zb.azurewebsites.net/
+
+- **Team:** Impact Makers
+- **Branch:** `team-impact-makers` on [BAQLOULZINEB/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge](https://github.com/BAQLOULZINEB/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge)
+- **Organizers' original README:** on the [`main` branch](https://github.com/BendaoudHamza/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/blob/main/README.md)
+
 # VeriClaim Hackathon
 
 VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
