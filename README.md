@@ -4,6 +4,8 @@
 
 <a href="https://vericlaim-demo-zb.azurewebsites.net/"><img src="docs/img/1796947665479_image.png" alt="VeriClaim demo sign-in screen" width="320"></a>
 <a href="https://vericlaim-demo-zb.azurewebsites.net/"><img src="docs/img/demo-dashboard.jpg" alt="VeriClaim live monitor dashboard" width="320"></a>
+<a href="https://vericlaim-demo-zb.azurewebsites.net/"><img src="docs/img/VeriClaim_2_Reclamations_step_by_step.jpg" alt="VeriClaim claim review, step by step" width="320"></a>
+<a href="https://vericlaim-demo-zb.azurewebsites.net/"><img src="docs/img/1796948039696_image.png" alt="VeriClaim claim declaration form" width="320"></a>
 
 - **Team:** Impact Makers
 - **Branch:** `team-impact-makers` on [BAQLOULZINEB/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge](https://github.com/BAQLOULZINEB/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge)
