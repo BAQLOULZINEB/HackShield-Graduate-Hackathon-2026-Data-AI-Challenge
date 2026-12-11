@@ -11,6 +11,77 @@
 - **Branch:** `team-impact-makers` on [BAQLOULZINEB/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge](https://github.com/BAQLOULZINEB/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge)
 - **Organizers' original README:** on the [`main` branch](https://github.com/BendaoudHamza/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/blob/main/README.md)
 
+## Architecture
+
+VeriClaim reçoit un dossier de sinistre automobile (formulaire, devis, photos, contrat) et produit une décision traçable : couvert / non couvert / indéterminé, un routage (automatique, revue humaine, revue fraude), un montant éligible, des signaux de fraude explicables et un projet de lettre.
+
+```
+Dossier de sinistre
+   │
+   ▼
+Intake & validation (ClaimInput, Pydantic)  ── invalid_input / low_quality
+   │
+   ▼
+Coordinateur (code, DAG fixe, sans LLM)
+   │
+   ├── Agent formulaire  → preuves ev-form-*
+   ├── Agent document    → ev-pdf-* (ou extraction_failed)
+   ├── Agent image       → ev-image-* (zone, gravité)
+   └── Agent contrat RAG → ev-contract-* (BM25 sur clauses C-01…C-05)
+   │
+   ▼            ┄┄┄ frontière aveugle : aucun fichier brut ne passe ┄┄┄
+EvidenceStore (ev-*, fraud score, consistency)
+   │
+   ▼
+Auditeur de cohérence → Agrégateur de fraude
+   │
+   ▼
+Arbitre aveugle (table de décision ; LLM optionnel sur cas ambigus)
+   │
+   ▼
+Validateur de citations ── citation invalide → régénération (N max) → revue humaine
+   │
+   ▼
+Sorties : automatic | human_review | fraud_review  +  decision.json, lettre, trace
+```
+
+Principes : déterministe pour décider, probabiliste à la marge ; un signal n'est jamais une preuve ; toute décision cite un `evidence_id` existant ; une sortie invalide est rejetée et reste observable.
+
+## Commandes
+
+Prérequis : **Python 3.11** exactement et [uv](https://docs.astral.sh/uv/).
+
+```bash
+# Installation
+uv sync
+
+# Lancer la chaîne sur les 4 cas synthétiques (résultats dans results/)
+uv run python -m vericlaim run data/synthetic-dataset --all
+
+# Lancer le dossier de démonstration
+uv run python -m vericlaim run data/sample-claim
+
+# Tests et lint
+uv run pytest -q
+uv run ruff check .
+
+# Console d'audit (Client / Employé / Jury) sur http://127.0.0.1:8765
+cd ui && npm ci && npm run build && cd ..
+uv run python -m vericlaim serve
+
+# Docker (une commande) sur http://localhost:7860
+docker build -t vericlaim-demo .
+docker run --rm -p 7860:7860 vericlaim-demo
+```
+
+Lettre par LLM (facultatif, sans clé la lettre type est utilisée) : copier `.env.example` en `.env`, renseigner `LLM_BASE_URL`, `LLM_API_KEY` (jeton GitHub fine-grained, permission « Models: read ») et `LLM_MODEL`, puis :
+
+```bash
+uv run python -m vericlaim llm-check
+```
+
+Node.js 20.19+ ou 22.12+ est requis pour compiler la console `ui/`.
+
 # VeriClaim Hackathon
 
 VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
