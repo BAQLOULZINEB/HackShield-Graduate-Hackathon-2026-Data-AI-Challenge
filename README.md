@@ -84,6 +84,21 @@ uv run python -m vericlaim llm-check
 
 Node.js 20.19+ ou 22.12+ est requis pour compiler la console `ui/`.
 
+## Soumission vers le dépôt central
+
+Copie du prototype (dépôt de développement `vericlaim-dev`) vers la branche d'équipe du dépôt central :
+
+    git clone https://github.com/BAQLOULZINEB/vericlaim-dev.git
+    git clone https://github.com/BendaoudHamza/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge.git central
+    cd central
+    git checkout -b team-impact-makers
+    rsync -a --delete --exclude .git ../vericlaim-dev/ ./
+    mkdir -p screenshots   # y placer les 4 captures VeriClaim_*.jpg
+    git add -A
+    git status             # vérifier qu'aucun .env, fichier Kaggle, data/vehide/ ni poids de modèle n'apparaît
+    git commit -m "VeriClaim prototype - Team Impact Makers"
+    git push -u origin team-impact-makers
+
 # VeriClaim Hackathon
 
 VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
