@@ -2,7 +2,7 @@
 
 - Online demo, no installation needed: https://vericlaim-demo-zb.azurewebsites.net/
 
-<a href="https://vericlaim-demo-zb.azurewebsites.net/"><img src="docs/img/demo-home.jpg" alt="VeriClaim demo sign-in screen" width="320"></a>
+<a href="https://vericlaim-demo-zb.azurewebsites.net/"><img src="docs/img/1796947665479_image.png" alt="VeriClaim demo sign-in screen" width="320"></a>
 <a href="https://vericlaim-demo-zb.azurewebsites.net/"><img src="docs/img/demo-dashboard.jpg" alt="VeriClaim live monitor dashboard" width="320"></a>
 
 - **Team:** Impact Makers
