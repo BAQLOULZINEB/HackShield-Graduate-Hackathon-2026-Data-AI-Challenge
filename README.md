@@ -13,6 +13,8 @@
 
 ## Architecture
 
+![Architecture VeriClaim](docs/img/1796949388172_image.png)
+
 VeriClaim reçoit un dossier de sinistre automobile (formulaire, devis, photos, contrat) et produit une décision traçable : couvert / non couvert / indéterminé, un routage (automatique, revue humaine, revue fraude), un montant éligible, des signaux de fraude explicables et un projet de lettre.
 
 ```
